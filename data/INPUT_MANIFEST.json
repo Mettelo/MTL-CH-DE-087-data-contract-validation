@@ -1,0 +1,35 @@
+{
+  "inputs": [
+    [
+      "data/raw/nyc311_sample.csv",
+      "csv",
+      1,
+      [
+        "unique_key",
+        "created_date",
+        "closed_date",
+        "agency",
+        "complaint_type",
+        "status",
+        "borough"
+      ],
+      "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=unique_key,created_date,closed_date,agency,complaint_type,status,borough&%24where=created_date%20%3E%3D%20%272025-01-01T00%3A00%3A00%27%20and%20created_date%20%3C%20%272025-01-02T00%3A00%3A00%27&%24order=unique_key&%24limit=1000"
+    ],
+    [
+      "data/samples/mutation_cases.csv",
+      "csv",
+      12,
+      [
+        "case_id",
+        "mutation",
+        "expected_disposition"
+      ]
+    ],
+    [
+      "data/samples/contract_template.json",
+      "json",
+      1,
+      []
+    ]
+  ]
+}

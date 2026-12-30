@@ -1,0 +1,1 @@
+case_id,mutation,expected_disposition,actual_disposition,pass,input_rows,accepted_rows,quarantined_rows,rejected_batch,approved_hash_before,approved_hash_after,reason

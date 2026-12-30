@@ -14,6 +14,7 @@ Can a repeatable contract gate reject breaking input changes while allowing expl
 1,000 NYC 311 records with only non-address columns; one source snapshot, deterministic mutated batches, no production ingestion or orchestration infrastructure.
 
 ## Start here
+- **[Participant checklist — follow in order](project/PARTICIPANT_CHECKLIST.md)**: input validation, work sequence, evidence contract and success gate. 
 - [Data download and access guide](data/DOWNLOAD_GUIDE.md) — exact files, direct and alternative routes, local paths, rights and data readiness checks.
 - [Getting started](project/GETTING_STARTED.md) — prerequisites, setup and first checkpoint.
 
@@ -46,7 +47,7 @@ Follow [practical walkthrough](project/PRACTICAL_WALKTHROUGH.md) and [requiremen
 | D3 | outputs/case_results.csv; outputs/quarantine.csv; outputs/reconciliation.csv | 15+ case evidence, expected/actual status, reason counts, no raw addresses. |
 | D4 | reports/contract_handover.md | CI/local commands, version policy, failure recovery and sample scope. |
 
-See [detailed handover requirements](project/DELIVERABLES.md). An editable application, code or workbook and actual test evidence are required; screenshots alone do not qualify.
+See [detailed handover requirements](project/DELIVERABLES.md) and [exact output fields and blank schemas](templates/OUTPUT_CONTRACT.md). An editable application, code or workbook and actual test evidence are required; screenshots alone do not qualify.
 
 ## Success criteria
 | ID | Acceptance evidence |
