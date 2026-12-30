@@ -5,6 +5,15 @@ This is step-by-step guidance, not completed solution code. 1,000 NYC 311 record
 ## Phase 0 — make inputs ready
 Inspect unique_key as string, not a number. Compare nullable closed_date with required created_date. Add an optional column to working copy only. Complete [source manifest](../data/metadata/SOURCE_MANIFEST.md); record file hashes, field mapping and baseline counts before selecting evaluation examples.
 
+### First practical check: confirm column contract
+After acquisition, run:
+
+```sh
+python -c "import csv; r=csv.DictReader(open('data/raw/nyc311_sample.csv',encoding='utf-8-sig')); print(r.fieldnames); print(next(r))"
+```
+
+If alternative portal export has human-readable titles, map only seven required source fields and record names; discard address and other fields before use. Verify expected header list in contract_template.json, then inspect missing closed_date (allowed). Start with C01, C02 and C04: baseline, missing required field, additive optional field. Copy raw to working area; mutate copies and never overwrite accepted output from a rejected batch.
+
 ## Phase 1 — Prepare
 
 Acquire confined CSV and record source/hash. Profile columns and data, verify unique_key and parse dates. Establish contract distinguishing observed source quality exceptions from injected defects.
