@@ -1,0 +1,35 @@
+{
+  "contract_version": "0.1-draft",
+  "required_columns": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "complaint_type",
+    "status",
+    "borough"
+  ],
+  "nullable": [
+    "closed_date"
+  ],
+  "key": [
+    "unique_key"
+  ],
+  "allow_extra_columns": true,
+  "types": {
+    "unique_key": "string",
+    "created_date": "datetime",
+    "closed_date": "nullable datetime",
+    "agency": "string",
+    "complaint_type": "string",
+    "status": "string",
+    "borough": "string"
+  },
+  "rules": [
+    "unique_key nonempty unique",
+    "created_date parseable",
+    "closed_date if present >= created_date",
+    "agency nonempty"
+  ],
+  "note": "Complete and justify with actual profile before running tests; baseline source issues separate from mutations."
+}

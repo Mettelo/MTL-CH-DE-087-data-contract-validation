@@ -1,0 +1,13 @@
+case_id,mutation,expected_disposition,reason
+C01,unchanged clean control after documented baseline processing,accept,control
+C02,remove unique_key,reject_batch,required column
+C03,rename created_date without contract version,reject_batch,required column
+C04,add optional source_note field,accept,additive allowed
+C05,duplicate an existing unique_key row,quarantine_duplicate,key uniqueness
+C06,blank unique_key in one row,quarantine_row,required ID
+C07,set created_date to invalid date in one row,quarantine_row,type
+C08,set closed_date blank in one row,accept,nullable
+C09,set closed_date earlier than created_date in one row,quarantine_row,timestamp relation
+C10,change agency to blank in one row,quarantine_row,required agency
+C11,malformed CSV header with duplicate required column,reject_batch,ambiguous structure
+C12,empty file without header,reject_batch,no schema
