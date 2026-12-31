@@ -1,13 +1,13 @@
 # Download and access guide
 
-Start here before implementation. Source links are publisher-listed or constructed from official documented API queries. Not every binary/API endpoint has been end-to-end downloaded by Mettelo; open and check actual inputs before commencing.
+**Recommended — use the verified snapshot already included.** Open [nyc311_sample.csv](raw/nyc311_sample.csv), then choose **Download raw file**, or use **Code → Download ZIP** on the repository and extract it. No external download is needed for the mandatory data. From the extracted repository root, run `python scripts/check_inputs.py` (Python 3.11+; no additional packages). 1,000 distinct NYC 311 service requests for 1 January 2025; seven required columns only; 110,612 bytes. Original `erm2-nwe9.csv` retained unchanged. The publisher links below remain available as fallback.
 
 ## Recommended acquisition and readiness
 
-[Latest data-readiness review](READINESS_STATUS.md) — verified checks and outstanding external transfer status.
+[Latest data-readiness review](READINESS_STATUS.md) — verified checks, row counts and fingerprints.
 
 
-Live publisher dataset is required; if request fails use alternative in data guide. No unrelated substitutes. Run `python scripts/check_inputs.py --download` from repository root. The optional helper checks format, field names, minimum record counts and hashes without overwriting. --download attempts only the listed official endpoints and does not certify availability. --prepare copies/builds local publisher inputs. See [participant checklist](../project/PARTICIPANT_CHECKLIST.md). When actual source cannot open, stop and use documented publisher alternatives.
+Use the verified publisher snapshot included in the repository. If missing, use the official fallback in the data guide; no unrelated substitutes. Run `python scripts/check_inputs.py` from repository root. The helper validates the supplied snapshot without overwriting. If a canonical file is missing, use the publisher fallback below; `--download` attempts the listed official API endpoints only. See [participant checklist](../project/PARTICIPANT_CHECKLIST.md). When actual source cannot open, stop and use documented publisher alternatives.
 
 ## Required inputs
 Real NYC service request records, plus supplied mutation plan. Restricted fields only, no exact addresses or personal details.
@@ -34,7 +34,7 @@ On Windows use `curl.exe`. Rights: NYC Open Data terms apply; link to publisher,
 
 
 ## Where to go and what to do
-1. Create `data/raw/` and `data/processed/` locally if missing. Download each required file using the exact route above; do not download an entire national dataset or repository unnecessarily. If an official ZIP is offered, extract it locally before opening files.
+1. Download and extract the repository ZIP; the canonical inputs are in `data/raw/`. Open those files first. Only if they are missing, use the official publisher fallback above; never download an entire national dataset unnecessarily.
 2. Check content: CSV → spreadsheet or Python csv reader; JSON → JSON parser, JSONL → one JSON object per line; SQLite → DB Browser or Python sqlite3, confirm schema. If file contains HTML or login/error screen, retry the alternative publisher route. For GitHub text files select Download raw file.
 3. If the direct URL fails use the indicated publisher route with the same release, date, fields and scope; never silently substitute unrelated or differently dated data. Verify byte size, actual extension and first five records (or fixture entries).
 4. Record source URL, acquisition date, exact source edition, filename, bytes, SHA-256, rights, observed counts and baseline anomalies in [source manifest](metadata/SOURCE_MANIFEST.md). Windows: `Get-FileHash path -Algorithm SHA256`; macOS/Linux: `shasum -a 256 path`.
@@ -43,6 +43,12 @@ On Windows use `curl.exe`. Rights: NYC Open Data terms apply; link to publisher,
 **Fields to inspect:** unique_key (text ID), created_date, closed_date (nullable), agency, complaint_type, status, borough; actual dates and values confirm from source.
 
 If all official routes fail, stop and report exact source/filename, URL, error, date and attempts to Mettelo. Do not invent data or claim success. See [troubleshooting](../resources/TROUBLESHOOTING.md).
+
+## Snapshot provenance
+
+1,000 distinct NYC 311 service requests for 1 January 2025; seven required columns only; 110,612 bytes. Original `erm2-nwe9.csv` retained unchanged.
+
+NYC Open Data, 311 Service Requests from 2020 to Present, scoped via Socrata. Attribute NYC Open Data and retain its terms; no address or identifying contact fields in this extract.
 
 ## Reuse and attribution
 - NYC 311 scoped CSV: NYC Open Data terms apply; link to publisher, use selected columns, no republishing before rights verified.

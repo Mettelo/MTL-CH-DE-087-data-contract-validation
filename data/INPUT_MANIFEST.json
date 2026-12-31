@@ -3,7 +3,7 @@
     [
       "data/raw/nyc311_sample.csv",
       "csv",
-      1,
+      1000,
       [
         "unique_key",
         "created_date",

@@ -12,7 +12,7 @@ Create your own delivery repository or local copy. Record master commit, tool ve
 
 ## First session (60–90 minutes excluding downloads/setup)
 1. Read [brief](PROJECT_BRIEF.md) and [deliverables](DELIVERABLES.md).
-2. Follow [download guide](../data/DOWNLOAD_GUIDE.md) in order. Make data/raw and data/processed if missing. Complete source manifest.
+2. Open the bundled inputs using the [download guide](../data/DOWNLOAD_GUIDE.md). Run `python scripts/check_inputs.py` from the repository root; complete the source manifest.
 3. Inspect actual fields: unique_key (text ID), created_date, closed_date (nullable), agency, complaint_type, status, borough; actual dates and values confirm from source.
 4. **Checkpoint:** Inspect unique_key as string, not a number. Compare nullable closed_date with required created_date. Add an optional column to working copy only.
 5. Save a short evidence note with observed source counts and resolved issues; don't start implementation until required files open.

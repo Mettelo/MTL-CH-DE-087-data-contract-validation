@@ -18,9 +18,11 @@ Can a repeatable contract gate reject breaking input changes while allowing expl
 - [Data download and access guide](data/DOWNLOAD_GUIDE.md) — exact files, direct and alternative routes, local paths, rights and data readiness checks.
 - [Getting started](project/GETTING_STARTED.md) — prerequisites, setup and first checkpoint.
 
+**Data ready to use:** [nyc311_sample.csv](data/raw/nyc311_sample.csv). Download the whole repository via **Code → Download ZIP**, extract it, and run `python scripts/check_inputs.py` from the extracted folder. 1,000 distinct NYC 311 service requests for 1 January 2025; seven required columns only; 110,612 bytes. Original `erm2-nwe9.csv` retained unchanged. See [data readiness](data/READINESS_STATUS.md) and [download guide](data/DOWNLOAD_GUIDE.md).
+
 **Data:** Real NYC service request records, plus supplied mutation plan. Restricted fields only, no exact addresses or personal details.
 
-- [NYC 311 scoped CSV](https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=unique_key,created_date,closed_date,agency,complaint_type,status,borough&%24where=created_date%20%3E%3D%20%272025-01-01T00%3A00%3A00%27%20and%20created_date%20%3C%20%272025-01-02T00%3A00%3A00%27&%24order=unique_key&%24limit=1000) — [alternative](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9); save as `data/raw/nyc311_sample.csv`.
+- Publisher fallback: [NYC 311 scoped CSV](https://data.cityofnewyork.us/resource/erm2-nwe9.csv?%24select=unique_key,created_date,closed_date,agency,complaint_type,status,borough&%24where=created_date%20%3E%3D%20%272025-01-01T00%3A00%3A00%27%20and%20created_date%20%3C%20%272025-01-02T00%3A00%3A00%27&%24order=unique_key&%24limit=1000) — [alternative](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9); save as `data/raw/nyc311_sample.csv`.
 - [mutation_cases.csv](data/samples/mutation_cases.csv)
 - [contract_template.json](data/samples/contract_template.json)
 
@@ -63,7 +65,7 @@ See [detailed handover requirements](project/DELIVERABLES.md) and [exact output 
 Targets are assessment/pilot criteria, not achieved outcomes. A transparent below-target evaluation can satisfy the challenge if evidence is complete and release is not recommended. See [acceptance criteria](project/ACCEPTANCE_CRITERIA.md) and [rubric](project/ASSESSMENT_RUBRIC.md).
 
 ## Suggested schedule
-Session 1: download and inspect; sessions 2–3: implement minimum workflow; sessions 4–5: test/reconcile; final session: recommendation, demo and self-assessment.
+Session 1: open and inspect bundled data; sessions 2–3: implement minimum workflow; sessions 4–5: test/reconcile; final session: recommendation, demo and self-assessment.
 
 ## Resources
 - [NYC terms](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje)
